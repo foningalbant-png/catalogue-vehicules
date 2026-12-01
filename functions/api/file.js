@@ -4,6 +4,9 @@
 const ALLOWED = [
   /^gwmuae\.com$/,
   /^(www\.)?gwm\.co\.za$/,
+  /^(www\.)?gwm\.co\.th$/,
+  /^(www\.)?gwmmotors\.com\.br$/,
+  /^v\d+\.cecdn\.yun300\.cn$/,
   /^assets\.gwmanz\.com$/,
   /^(www\.)?byd\.com$/,
   /^omo-oss-image\d*\.thefastimg\.com$/,
@@ -12,7 +15,7 @@ const ALLOWED = [
 ];
 
 function refererFor(url) {
-  if (/thefast(img|video)\.com$/.test(url.hostname)) return "https://www.jmcg-global.com/";
+  if (/thefast(img|video)\.com$|yun300\.cn$/.test(url.hostname)) return "https://www.jmcg-global.com/";
   if (/byd\.com$/.test(url.hostname)) return "https://www.byd.com/";
   return url.origin + "/";
 }

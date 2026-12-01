@@ -49,7 +49,7 @@ export default [
       ...set(UAE + "Haval/Newh6/exteriorCinterior/", ["White.png", "Grey.png", "Black.png", "Golden.png"], "Couleurs"),
       ...set(UAE + "Haval/Newh6/gallery/", range(1, 17, ".jpg"), "Galerie"),
       ...set(UAE + "Haval/Newh6/interior/", ["banner.webp", "ADVANCED-DISPLAY-CLEAR-VISIBILITY.jpg", "VENTILATED-ZERO-GRAVITY-SEATS.jpg", "SMART-DRIVE-CONNECTED-CONTROL.jpg", "IMMERSIVE-AND-HI-FIDELITY-SOUND.jpg", "FAST-CHARGING-BUILT-IN-POWER.jpg"], "Intérieur"),
-      ...set(UAE + "Haval/Newh6/exteriorCinterior/", ["Black-interior.jpg", "Blackbrown-interior.jpg", "Grayish-beige-interior.jpg"], "Intérieur"),
+      ...set(UAE + "Haval/Newh6/exteriorCinterior/", ["Black-interior.jpg"], "Intérieur"),
       ...set(UAE + "Haval/Newh6/technology/", ["banner.jpg", "TURBOCHARGED-CONFIDENCE.jpg", "INTELLIGENT-DRIVING-TECH.jpg", "ADVANCED-PARKING-ASSIST.jpg", "TRACTION-YOU-CAN-TRUST.jpg", "STRUCTURE-WITH-PURPOSE.jpg"], "Technologie"),
     ],
   },

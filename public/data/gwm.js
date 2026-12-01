@@ -1,0 +1,118 @@
+// Sources officielles GWM / Haval / Tank
+import { set, range } from "./helpers.js";
+
+const UAE = "https://gwmuae.com/Static/images/model/";
+
+export default [
+  {
+    id: "haval-jolion",
+    brand: "Haval / GWM",
+    name: "Haval Jolion",
+    priority: true,
+    source: "https://www.gwmanz.com/au/models/suv/haval-jolion/",
+    images: [
+      ...set("https://assets.gwmanz.com/f/256395/", [
+        "6500x4333/110aacfae4/2026gwmhavaljolionvantahev062.jpg/m/2400x0",
+        "9090x5694/0abb27cfd2/jolion_auroragreen_lifestyle_1.jpg/m/2400x0",
+        "4790x3000/38f679c90b/jolion_auroragreen_lifestyle_2.jpg/m/2400x0",
+        "4500x3000/65a0213512/jolion_auroragreen_lifestyle_27.jpg/m/2400x0",
+        "3000x4500/b874d3749f/jolion_auroragreen_lifestyle_10.jpg/m/2000x0",
+        "3000x3980/307faab014/jolion_auroragreen_lifestyle_16.jpg/m/2000x0",
+      ], "Extérieur"),
+      ...set("https://assets.gwmanz.com/f/256395/2048x2048/", [
+        "3496606e6e/haval-jolion-premium-hev-hamilton-white-01-zoomed.png",
+        "f8252ed3fc/haval-jolion-premium-hev-hamilton-white-02-zoomed.png",
+        "0c3ca74c80/haval-jolion-lux-hev-hamilton-white-01-zoomed.png",
+        "048ecf6ef8/haval-jolion-lux-hev-hamilton-white-02-zoomed.png",
+        "c02836d653/haval-jolion-vanta-petrol-hamilton-white-01-zoomed.png",
+        "b1be17f5e3/haval-jolion-vanta-petrol-hamilton-white-02-zoomed.png",
+        "63cd9522c0/haval-jolion-premium-petrol-hamilton-white-01-zoomed.png",
+        "1cc43505f5/haval-jolion-premium-petrol-hamilton-white-02-zoomed.png",
+      ], "Studio (versions)"),
+      ...set("https://assets.gwmanz.com/f/256395/", [
+        "4500x3000/ca39d8a934/jolion_auroragreen_lifestyle_4.jpg/m/2400x0",
+        "4500x3000/2098d553e6/jolion_auroragreen_lifestyle_20.jpg/m/2400x0",
+        "4500x3000/5c7d9c0dfd/jolion_auroragreen_lifestyle_32.jpg/m/2400x0",
+        "2400x3000/4d2f79be0e/jolion_auroragreen_lifestyle_34.jpg/m/2000x0",
+      ], "Intérieur"),
+    ],
+  },
+  {
+    id: "haval-h6",
+    brand: "Haval / GWM",
+    name: "Haval H6",
+    priority: true,
+    source: "https://gwmuae.com/Haval/H6",
+    images: [
+      ...set(UAE + "Haval/Newh6/", ["banner.jpg", "1.jpg", "2.jpg"], "Extérieur"),
+      ...set(UAE + "Haval/Newh6/exterior/", ["banner.jpg", "Sleek-Design-Dynamic-Elegance.jpg", "Bold-Front-LED-HEADLIGHTS.jpg", "LED-Signature-Electric-Tailgate.jpg", "Sport-Alloy-Confident-Grip.jpg", "Smart-Entry-Keyless-Convenience.jpg"], "Extérieur"),
+      ...set(UAE + "Haval/Newh6/exteriorCinterior/", ["White.png", "Grey.png", "Black.png", "Golden.png"], "Couleurs"),
+      ...set(UAE + "Haval/Newh6/gallery/", range(1, 17, ".jpg"), "Galerie"),
+      ...set(UAE + "Haval/Newh6/interior/", ["banner.webp", "ADVANCED-DISPLAY-CLEAR-VISIBILITY.jpg", "VENTILATED-ZERO-GRAVITY-SEATS.jpg", "SMART-DRIVE-CONNECTED-CONTROL.jpg", "IMMERSIVE-AND-HI-FIDELITY-SOUND.jpg", "FAST-CHARGING-BUILT-IN-POWER.jpg"], "Intérieur"),
+      ...set(UAE + "Haval/Newh6/exteriorCinterior/", ["Black-interior.jpg", "Blackbrown-interior.jpg", "Grayish-beige-interior.jpg"], "Intérieur"),
+      ...set(UAE + "Haval/Newh6/technology/", ["banner.jpg", "TURBOCHARGED-CONFIDENCE.jpg", "INTELLIGENT-DRIVING-TECH.jpg", "ADVANCED-PARKING-ASSIST.jpg", "TRACTION-YOU-CAN-TRUST.jpg", "STRUCTURE-WITH-PURPOSE.jpg"], "Technologie"),
+    ],
+  },
+  {
+    id: "haval-h9",
+    brand: "Haval / GWM",
+    name: "Haval H9",
+    source: "https://gwmuae.com/Haval/H9",
+    images: [
+      ...set(UAE + "Haval/h9/", ["banner.jpg", "highlights/banner.jpg"], "Extérieur"),
+      ...set(UAE + "Haval/h9/exterior/", ["banner.jpg", "1.jpg", "3.jpg", "4.jpg", "5.jpg"], "Extérieur"),
+      ...set(UAE + "Haval/H9/gallery/", range(1, 21, ".jpg"), "Galerie"),
+      ...set(UAE + "Haval/h9/interior/", ["banner.jpg", "banner1.jpg", "eisisb.jpg", "igc.jpg", "eitp.jpg", "rrs.jpg", "tic.jpg", "ss.jpg", "prwed.jpg"], "Intérieur"),
+      ...set(UAE + "Haval/h9/technology/", ["banner.jpg", "fwc.jpg", "hadsa.jpg", "svc.jpg", "dspm.jpg", "tzcc.jpg"], "Technologie"),
+      ...set(UAE + "Haval/h9/safety/", ["banner.jpg", "accwasl.jpg", "tja.jpg", "msms.jpg", "odw.jpg", "ra.jpg", "lka.jpg"], "Sécurité"),
+    ],
+  },
+  {
+    id: "gwm-tank-300",
+    brand: "Haval / GWM",
+    name: "GWM Tank 300",
+    priority: true,
+    source: "https://gwmuae.com/Tank/Tank300",
+    images: [
+      ...set(UAE + "Tank/Tank300/", ["5.jpg", "highlights/banner.jpg", "highlights/banner2.jpg", "300HEV-Hybird.jpg"], "Extérieur"),
+      ...set(UAE + "Tank/Tank300/exterior/", ["banner.jpg", "Three-Locks.jpg", "Creeping-Mode.jpg", "9-Driving-Modes.jpg", "Tank-Turn.jpg"], "Extérieur"),
+      ...set(UAE + "Tank/Tank300/gallery/", range(1, 31, ".jpg"), "Galerie extérieur"),
+      ...set(UAE + "Tank/Tank300/gallery/", range(1, 12, ".png", "e"), "Couleurs"),
+      ...set(UAE + "Tank/Tank300/gallery/", range(1, 11, ".jpg", "i"), "Galerie intérieur"),
+      ...set(UAE + "Tank/Tank300/interior/", ["banner.jpg", "s5.jpg", "s12.jpg", "Aviation-Gear-Lever.jpg", "Colored-Intelligent-Instrument-system.jpg", "Harman-International-Infinity-sound.jpg", "Seats-Vegan-Leather.jpg", "Ultra-Quiet-Vehicle-NVH.jpg"], "Intérieur"),
+      ...set(UAE + "Tank/Tank300/power/", ["banner.jpg", "Off-road-Chassis.jpg", "Direct-injection-Turbocharged-Gasoline-Engine.jpg", "ZF-8AT-Automatic-Transmission.jpg"], "Technologie"),
+    ],
+  },
+  {
+    id: "gwm-tank-500",
+    brand: "Haval / GWM",
+    name: "GWM Tank 500",
+    source: "https://gwmuae.com/Tank/Tank500",
+    images: [
+      ...set(UAE + "Tank/Tank500/", ["5.jpg", "4.jpg", "500HEV-Hybird.jpg"], "Extérieur"),
+      ...set(UAE + "Tank/Tank500/exterior/", ["banner.jpg", "banner2.jpg", "Matrix-LED-Headlights.jpg", "Majestic-Shield-Shaped-Inlet.jpg", "Convenient-Electric-Side-Step.jpg", "Hardcore-Rear-Mounted-Spare-Tire.jpg"], "Extérieur"),
+      ...set(UAE + "Tank/Tank500/gallery/", range(1, 28, ".jpg"), "Galerie extérieur"),
+      ...set(UAE + "Tank/Tank500/gallery/", [...range(1, 11, ".jpg", "i"), "i13.jpg"], "Galerie intérieur"),
+      ...set(UAE + "Tank/Tank500/interior/", ["banner.jpg", ...range(1, 13, ".jpg"), "Luxurious-Dash-Clock-Details.jpg", "Inch-Infotainment.jpg", "Nappa-Leather-Massage-Seats.jpg", "Panoramic-Sunroof.jpg", "Ventilation-for-Second-Row.jpg", "12-Speakers-Surround-Infinity-Branded.jpg"], "Intérieur"),
+      ...set(UAE + "Tank/Tank500/technology/", ["banner.jpg", "3-0L-V6-Twin-turbocharged-Engine.jpg", "Longitudinal-9AT-Transmission.jpg", "New-Generation-Smart-4WD.jpg"], "Technologie"),
+    ],
+  },
+  {
+    id: "gwm-poer",
+    brand: "Haval / GWM",
+    name: "GWM Poer Pickup",
+    priority: true,
+    source: "https://gwmuae.com/Poer/Poer",
+    images: [
+      ...set(UAE + "Poer/poer/", ["highlights/banner.jpg", "exterior/banner.jpg", "exterior/banner2.jpg", "slide1.webp"], "Extérieur"),
+      ...set(UAE + "Poer/poer/", range(1, 6, ".jpg", "ext_poer_"), "Extérieur"),
+      ...set(UAE + "Poer/poer/exterior/gallery/", ["white/01.png", "white/02.png", "black/01.png", "black/02.png", "black/03.png", "black/04.png", "black/05.png", "grey/02.png", "brown/02.png", "blue/02.png"], "Couleurs"),
+      ...set(UAE + "Poer/poer/gallery/", ["0.jpg", ...range(2, 12, ".jpg")], "Galerie"),
+      ...set(UAE + "Poer/poer/", range(1, 4, ".jpg", "int_poer_"), "Intérieur"),
+      ...set(UAE + "Poer/poer/interior/", ["banner.jpg", "SUV-like-Comfort-Cabin.jpg", "Multi-function-Steering-Wheel.jpg", "Wrapped-Leather-Seat-Seat-Heating.jpg", "6-way-Power-Adjustment.jpg"], "Intérieur"),
+      ...set(UAE + "Poer/poer/exterior/", ["High-Strength-Ladder-Frame.jpg", "Intelligent-2WD-4WD.jpg"], "Technologie"),
+      ...set(UAE + "Poer/poer/technology/", ["banner.jpg", "9-inch-LCD-Instrument.jpg", "Smart-Voice-Control-Carplay.jpg"], "Technologie"),
+      ...set(UAE + "Poer/poer/safety/", ["banner.jpg", "360-Panoramic-View.jpg"], "Sécurité"),
+    ],
+  },
+];

@@ -31,9 +31,18 @@ function matches(v, term) {
   return norm(term).split(" ").filter(Boolean).every((w) => hay.includes(w));
 }
 
-// Image affichée directement, puis via le relais si le site source refuse
-function img(url, alt, cls = "") {
-  return `<img src="${esc(url)}" alt="${esc(alt)}" loading="lazy" class="${cls}" data-orig="${esc(url)}" referrerpolicy="no-referrer">`;
+// Les serveurs JMC refusent l'affichage direct : on passe toujours par le relais
+const needsProxy = (url) => /thefast(img|video)\.com/.test(url);
+
+// Version allégée pour l'affichage (la version originale reste celle du téléchargement)
+function view(url, width) {
+  if (needsProxy(url)) return proxy(url);
+  return "https://wsrv.nl/?url=" + encodeURIComponent(url) + "&w=" + width + "&q=80&output=webp";
+}
+
+// Miniature, puis relais si le service d'affichage échoue
+function img(url, alt, width = 640) {
+  return `<img src="${esc(view(url, width))}" alt="${esc(alt)}" loading="lazy" data-orig="${esc(url)}" referrerpolicy="no-referrer">`;
 }
 document.addEventListener("error", (e) => {
   const el = e.target;
@@ -90,7 +99,7 @@ function renderVehicle(v) {
   }).join("");
 
   const vids = v.videos.map((vid, i) => `<div class="video">
-      <video controls preload="metadata" src="${esc(vid.url)}"></video>
+      <video controls preload="metadata" src="${esc(needsProxy(vid.url) ? proxy(vid.url) : vid.url)}"></video>
       <div class="vt"><span>${esc(vid.title)}</span><a class="btn small light" href="${proxy(vid.url, `${slug(v.name)}_video_${i + 1}.mp4`)}" download>Télécharger la vidéo</a></div>
     </div>`).join("");
 
@@ -190,7 +199,7 @@ function showLb() {
   const it = current.images[lbIndex];
   lbImg.removeAttribute("data-retried");
   lbImg.dataset.orig = it.url;
-  lbImg.src = it.url;
+  lbImg.src = view(it.preview || it.url, 1800);
   lb.querySelector(".lb-count").textContent = `${lbIndex + 1} / ${current.images.length} · ${it.category}`;
   lb.querySelector(".lb-dl").href = proxy(it.url, fileName(current, it, lbIndex));
 }

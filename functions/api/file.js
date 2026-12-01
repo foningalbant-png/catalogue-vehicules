@@ -25,10 +25,17 @@ export async function onRequestGet({ request }) {
     return new Response("Source non autorisée", { status: 403 });
   }
 
+  // Certains serveurs n'acceptent que les demandes venant de leur propre site
+  const referer = /thefast(img|video)\.com$/.test(url.hostname)
+    ? "https://www.jmcg-global.com/"
+    : /byd\.com$/.test(url.hostname)
+      ? "https://www.byd.com/"
+      : url.origin + "/";
+
   const upstream = await fetch(url.toString(), {
     headers: {
       "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
-      Referer: url.origin + "/",
+      Referer: referer,
       Accept: "image/avif,image/webp,image/*,video/*,*/*;q=0.8",
     },
     cf: { cacheEverything: true, cacheTtl: 86400 },

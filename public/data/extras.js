@@ -59,9 +59,6 @@ export const EXTRA_MP4 = {
   "byd-sealion-6-dmi": [
     mp4("Film officiel BYD Sealion 6 DM-i", BYD + "hk/product/sealion6/EN-DMI.mp4"),
     mp4("Vidéo promotionnelle BYD Sealion 6", BYD + "za/product/sealion-6/video/sealion-6-promo.mp4"),
-    mp4("Sealion 6 DM-i (Seal U DM-i) : présentation officielle", BYD_EU + "sealu-dm-i/pc/herobanner/bc-1.mp4"),
-    mp4("Sealion 6 DM-i : technologie (officiel)", BYD_EU + "sealu-dm-i/pc/tech/bc-1.mp4"),
-    mp4("Sealion 6 DM-i : performances (officiel)", BYD_EU + "sealu-dm-i/pc/performance/bc-1.mp4"),
   ],
   "byd-dolphin": [
     mp4("Film officiel BYD Dolphin", BYD_EU + "dolphin/pc/herobanner/bc-1.mp4"),

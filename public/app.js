@@ -71,7 +71,7 @@ function renderHome() {
   }
   if (!list.length) body = `<p class="empty">Aucun véhicule ne correspond à « ${esc(term)} ».</p>`;
 
-  app.innerHTML = `<div class="chips">${chips}</div>${body}<footer>Photos et vidéos issues des sites officiels des constructeurs.</footer>`;
+  app.innerHTML = `<div class="chips">${chips}</div>${body}`;
   app.querySelectorAll(".chip").forEach((c) => (c.onclick = () => { brandFilter = c.dataset.b; renderHome(); }));
 }
 
@@ -98,36 +98,44 @@ function renderVehicle(v) {
         <a class="dl" href="${proxy(it.url, fileName(v, it, i))}" download>Télécharger</a></div>`).join("") + `</div>`;
   }).join("");
 
+  // Vidéos officielles des constructeurs (animations 3D, films) : lisibles et téléchargeables
   const vids = v.videos.map((vid, i) => `<div class="video">
-      <video controls preload="metadata" src="${esc(needsProxy(vid.url) ? proxy(vid.url) : vid.url)}"></video>
-      <div class="vt"><span>${esc(vid.title)}</span><a class="btn small light" href="${proxy(vid.url, `${slug(v.name)}_video_${i + 1}.mp4`)}" download>Télécharger la vidéo</a></div>
+      <video controls preload="metadata" playsinline src="${esc(proxy(vid.url))}"></video>
+      <div class="vt"><span>${esc(vid.title)}</span><a class="btn small" href="${proxy(vid.url, `${slug(v.name)}_video_${i + 1}.mp4`)}" download>Télécharger la vidéo</a></div>
     </div>`).join("");
+
+  const l3d = v.links3d.map((l) => `<a class="btn light" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.title)}</a>`).join("");
 
   const yts = v.youtube.map((y) => `<div class="video">
       <iframe src="https://www.youtube-nocookie.com/embed/${esc(y.id)}" title="${esc(y.title)}" allowfullscreen loading="lazy"></iframe>
-      <div class="vt"><span>${esc(y.title)}</span><a class="btn small light" href="https://www.youtube.com/watch?v=${esc(y.id)}" target="_blank" rel="noopener">Ouvrir sur YouTube</a></div>
+      <div class="vt"><span>${esc(y.title)}</span>
+        <span class="vbtns"><button class="btn small light copy" data-url="https://www.youtube.com/watch?v=${esc(y.id)}">Copier le lien</button>
+        <a class="btn small light" href="https://www.youtube.com/watch?v=${esc(y.id)}" target="_blank" rel="noopener">Ouvrir sur YouTube</a></span></div>
     </div>`).join("");
 
-  const l3d = v.links3d.length
-    ? `<h2>Vues 3D et 360°</h2><ul class="links">` + v.links3d.map((l) => `<li><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.title)}</a></li>`).join("") + `</ul>`
+  const specs = v.specs.length
+    ? `<dl class="specs">` + v.specs.map(([k, val]) => `<div><dt>${esc(k)}</dt><dd>${esc(val)}</dd></div>`).join("") + `</dl>`
     : "";
 
   app.innerHTML = `
     <a class="back" href="#/">&#8592; Tous les véhicules</a>
     <h1>${esc(v.name)}</h1>
-    <p class="lead">${esc(v.brand)} · ${v.images.length} photos · ${v.videos.length + v.youtube.length} vidéo(s) · source : <a href="${esc(v.source)}" target="_blank" rel="noopener">site officiel</a></p>
-    ${v.note ? `<div class="note">${esc(v.note)}</div>` : ""}
+    <p class="lead">${esc(v.brand)} · ${v.images.length} photos · ${v.videos.length} vidéo(s) officielle(s) · ${v.youtube.length} vidéo(s) YouTube</p>
+    ${v.desc ? `<p class="desc">${esc(v.desc)}</p>` : ""}
+    ${specs}
     <div class="actions">
       <button class="btn" id="zip">Tout télécharger (ZIP)</button>
       ${v.videos.length ? `<button class="btn light" id="zipPhotos">Photos seulement (ZIP)</button>` : ""}
       <span class="progress" id="prog"></span>
     </div>
+    ${vids || l3d ? `<h2>Vidéos 3D et présentations officielles</h2>${l3d ? `<div class="actions">${l3d}</div>` : ""}${vids ? `<div class="videos">${vids}</div>` : ""}` : ""}
     ${sections}
-    <h2>Vidéos de présentation</h2>
-    ${vids || yts ? `<div class="videos">${vids}${yts}</div>` : `<p class="empty">Aucune vidéo officielle disponible pour ce modèle.</p>`}
-    ${l3d}
-    <footer>Photos et vidéos issues des sites officiels des constructeurs.</footer>`;
+    ${yts ? `<h2>Vidéos YouTube</h2><div class="videos">${yts}</div>` : ""}`;
 
+  app.querySelectorAll(".copy").forEach((b) => (b.onclick = async () => {
+    try { await navigator.clipboard.writeText(b.dataset.url); b.textContent = "Lien copié"; }
+    catch { prompt("Copiez ce lien :", b.dataset.url); }
+  }));
   document.getElementById("zip").onclick = () => makeZip(v, true);
   const zp = document.getElementById("zipPhotos");
   if (zp) zp.onclick = () => makeZip(v, false);

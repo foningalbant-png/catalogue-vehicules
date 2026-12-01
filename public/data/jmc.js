@@ -60,17 +60,14 @@ export default [
   },
   {
     id: "jmc-vigus-pro", brand: "JMC", name: "JMC Vigus Pro",
-    note: "Photos du lancement officiel en Malaisie (galerie presse paultan.org).",
     source: "https://paultan.org/2021/10/13/jmc-vigus-pro-4x4-dilancarkan-di-malaysia/", ...VIGUS_PRO,
   },
   {
     id: "jmc-grand-avenue", brand: "JMC", name: "JMC Grand Avenue (Dadao)", priority: true,
-    note: "Inclut aussi les versions Grand Avenue Pro et Grand Avenue Plus.",
     source: G + "new_grand_avenue.html", ...merge(GRAND_AVENUE, GRAND_AVENUE_PRO, GRAND_AVENUE_PLUS),
   },
   {
     id: "jmc-baodian", brand: "JMC", name: "JMC Baodian",
-    note: "La génération actuelle du Baodian (Baodian III, depuis 2025) est vendue à l'export sous le nom « All New Vigus ».",
     source: G + "VIGUS.html", ...VIGUS,
   },
   {
@@ -79,7 +76,6 @@ export default [
   },
   {
     id: "jmc-carrying", brand: "JMC", name: "JMC Carrying",
-    note: "Modèle actuel : All New Carrying Plus.",
     source: G + "6.html", ...CARRYING,
   },
 ];

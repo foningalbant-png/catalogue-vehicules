@@ -1,8 +1,9 @@
-// Relais de téléchargement : récupère une photo ou une vidéo sur le site officiel
-// et la renvoie au navigateur (contourne les blocages CORS, permet le ZIP).
+// Relais de téléchargement : récupère une photo ou une vidéo sur le site du constructeur
+// et la renvoie au navigateur (affichage, lecture vidéo avec avance rapide, ZIP).
 
 const ALLOWED = [
   /^gwmuae\.com$/,
+  /^(www\.)?gwm\.co\.za$/,
   /^assets\.gwmanz\.com$/,
   /^(www\.)?byd\.com$/,
   /^omo-oss-image\d*\.thefastimg\.com$/,
@@ -10,14 +11,22 @@ const ALLOWED = [
   /^paultan\.org$/,
 ];
 
-export async function onRequestGet({ request }) {
+function refererFor(url) {
+  if (/thefast(img|video)\.com$/.test(url.hostname)) return "https://www.jmcg-global.com/";
+  if (/byd\.com$/.test(url.hostname)) return "https://www.byd.com/";
+  return url.origin + "/";
+}
+
+export async function onRequest({ request }) {
+  if (request.method !== "GET" && request.method !== "HEAD") {
+    return new Response("Méthode non autorisée", { status: 405 });
+  }
   const params = new URL(request.url).searchParams;
-  const target = params.get("url");
   const name = params.get("name");
 
   let url;
   try {
-    url = new URL(target);
+    url = new URL(params.get("url"));
   } catch {
     return new Response("Adresse invalide", { status: 400 });
   }
@@ -25,35 +34,36 @@ export async function onRequestGet({ request }) {
     return new Response("Source non autorisée", { status: 403 });
   }
 
-  // Certains serveurs n'acceptent que les demandes venant de leur propre site
-  const referer = /thefast(img|video)\.com$/.test(url.hostname)
-    ? "https://www.jmcg-global.com/"
-    : /byd\.com$/.test(url.hostname)
-      ? "https://www.byd.com/"
-      : url.origin + "/";
+  const headers = {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+    Referer: refererFor(url),
+    Accept: "image/avif,image/webp,image/*,video/*,*/*;q=0.8",
+  };
+  // Lecture vidéo : on transmet la plage demandée pour permettre l'avance rapide
+  const range = request.headers.get("Range");
+  if (range) headers.Range = range;
 
   const upstream = await fetch(url.toString(), {
-    headers: {
-      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
-      Referer: referer,
-      Accept: "image/avif,image/webp,image/*,video/*,*/*;q=0.8",
-    },
-    cf: { cacheEverything: true, cacheTtl: 86400 },
+    method: request.method,
+    headers,
+    cf: range ? undefined : { cacheEverything: true, cacheTtl: 86400 },
   });
 
-  if (!upstream.ok) {
+  if (!upstream.ok && upstream.status !== 206) {
     return new Response("Fichier introuvable à la source (" + upstream.status + ")", { status: 502 });
   }
 
-  const headers = new Headers();
-  headers.set("Content-Type", upstream.headers.get("Content-Type") || "application/octet-stream");
-  const len = upstream.headers.get("Content-Length");
-  if (len) headers.set("Content-Length", len);
-  headers.set("Cache-Control", "public, max-age=86400");
-  headers.set("Access-Control-Allow-Origin", "*");
+  const out = new Headers();
+  for (const h of ["Content-Type", "Content-Length", "Content-Range", "Accept-Ranges", "Last-Modified", "ETag"]) {
+    const v = upstream.headers.get(h);
+    if (v) out.set(h, v);
+  }
+  if (!out.has("Accept-Ranges") && /video|mp4/.test(out.get("Content-Type") || "")) out.set("Accept-Ranges", "bytes");
+  out.set("Cache-Control", "public, max-age=86400");
+  out.set("Access-Control-Allow-Origin", "*");
   if (name) {
     const safe = name.replace(/[^\w.\-() ]+/g, "_");
-    headers.set("Content-Disposition", `attachment; filename="${safe}"`);
+    out.set("Content-Disposition", `attachment; filename="${safe}"`);
   }
-  return new Response(upstream.body, { status: 200, headers });
+  return new Response(upstream.body, { status: upstream.status, headers: out });
 }

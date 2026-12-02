@@ -178,4 +178,159 @@ export const INFO = {
       ["Points forts", "Économie de carburant, sécurité renforcée, fiabilité"],
     ],
   },
+
+  // SINOTRUK / HOWO
+  "bolden-s6": {
+    desc: "Pick-up Sinotruk BOLDEN, version utilitaire (commerciale) de la gamme. Robuste et simple, pensé pour le travail, avec suspension arrière à lames.",
+    specs: [
+      ["Type", "Pick-up double cabine, version commerciale"],
+      ["Moteur", "Weichai WP2H 2.0 turbo diesel, 140 kW (environ 177 ch), 410 à 420 Nm"],
+      ["Transmission", "Manuelle ou automatique 8 rapports selon version"],
+      ["Transmission aux roues", "4x4 enclenchable avec réducteur selon version"],
+      ["Longueur", "5 365 mm (empattement court) ou 5 645 mm (empattement long)"],
+    ],
+  },
+  "bolden-s7": {
+    desc: "Pick-up Sinotruk BOLDEN, version passagers (urbaine) : plus confortable et mieux équipée, pour un usage mixte travail et famille.",
+    specs: [
+      ["Type", "Pick-up double cabine, version passagers"],
+      ["Moteur", "Weichai WP2H 2.0 turbo diesel, 140 kW (environ 177 ch)"],
+      ["Transmission", "Automatique 8 rapports"],
+      ["Charge utile", "Jusqu'à 1 050 kg"],
+      ["Points forts", "Caméra 360°, système « capot transparent », double écran 12,3 pouces, isolation phonique renforcée"],
+    ],
+  },
+  "bolden-s9": {
+    desc: "Pick-up Sinotruk BOLDEN, version tout-terrain : la plus aventurière de la gamme, avec équipements de franchissement d'origine.",
+    specs: [
+      ["Type", "Pick-up double cabine tout-terrain"],
+      ["Moteur", "Weichai WP2H 2.0 turbo diesel, 140 kW (environ 177 ch)"],
+      ["Transmission aux roues", "4x4 BorgWarner, 3 blocages de différentiel, 6 modes tout-terrain"],
+      ["Équipements", "Treuil 12 500 livres, amortisseurs à azote K-MAN, snorkel"],
+      ["Longueur", "5 400 mm"],
+    ],
+  },
+  "howo-t3s": {
+    desc: "Camion léger HOWO pour la livraison urbaine et la distribution régionale. Économique, maniable et fiable au quotidien.",
+    specs: [
+      ["Type", "Camion léger 4x2"],
+      ["Moteur", "Diesel, jusqu'à 150 ch selon version"],
+      ["Freinage", "Hydraulique à tambours (selon version)"],
+      ["Carrosseries", "Plateau, benne, fourgon selon besoin"],
+      ["Points forts", "Faible coût d'exploitation, cabine confortable, maniabilité en ville"],
+    ],
+  },
+  "howo-t3m": {
+    desc: "Camion léger HOWO un peu plus costaud que le T3S, pour la livraison urbaine et la distribution régionale, avec freinage pneumatique.",
+    specs: [
+      ["Type", "Camion léger 4x2"],
+      ["Moteur", "Diesel économe en carburant"],
+      ["Freinage", "Pneumatique double circuit"],
+      ["Usages", "Agriculture, commerce, logistique, distribution"],
+    ],
+  },
+  "howo-tx-4x2": {
+    desc: "HOWO TX en version 4x2 : porteur ou tracteur polyvalent pour la distribution régionale et le transport de charges moyennes.",
+    specs: [
+      ["Gamme", "HOWO-TX (technologie dérivée de MAN)"],
+      ["Configuration", "4x2"],
+      ["Carrosseries", "Plateau, fourgon, tracteur"],
+      ["Moteur", "Diesel Sinotruk MC, puissance selon version"],
+    ],
+  },
+  "howo-tx-6x2": {
+    desc: "HOWO TX en version 6x2 : trois essieux dont un moteur, pour plus de charge utile avec une consommation maîtrisée.",
+    specs: [
+      ["Gamme", "HOWO-TX"],
+      ["Configuration", "6x2"],
+      ["Usages", "Transport de marchandises sur route"],
+    ],
+  },
+  "howo-tx-6x4": {
+    desc: "HOWO TX 6x4 : best-seller polyvalent de Sinotruk, en benne, tracteur ou porteur. Robuste pour les chantiers comme pour la route.",
+    specs: [
+      ["Gamme", "HOWO-TX"],
+      ["Configuration", "6x4 (10 roues)"],
+      ["Carrosseries", "Benne, tracteur routier, plateau, malaxeur"],
+      ["Moteur", "Diesel Sinotruk, par exemple MC11 430 ch en tracteur"],
+    ],
+  },
+  "howo-tx-8x4": {
+    desc: "HOWO TX 8x4 : porteur lourd à quatre essieux (12 roues) pour les bennes de chantier et les gros plateaux.",
+    specs: [
+      ["Gamme", "HOWO-TX / TX7"],
+      ["Configuration", "8x4 (12 roues)"],
+      ["Carrosseries", "Benne, plateau, malaxeur"],
+      ["Usages", "Chantiers, carrières, gros volumes"],
+    ],
+  },
+  "howo-nx-6x4": {
+    desc: "HOWO NX 6x4 : gamme lourde très économique de Sinotruk, appréciée en Afrique pour sa robustesse et son rapport qualité-prix.",
+    specs: [
+      ["Gamme", "HOWO-NX"],
+      ["Configuration", "6x4 (10 roues)"],
+      ["Carrosseries", "Benne, tracteur routier, plateau, malaxeur"],
+      ["Points forts", "Coût d'achat maîtrisé, mécanique simple et éprouvée"],
+    ],
+  },
+  "howo-nx-8x4": {
+    desc: "HOWO NX 8x4 : porteur lourd à quatre essieux de la gamme NX, pour les bennes et les plateaux de grande capacité.",
+    specs: [
+      ["Gamme", "HOWO-NX"],
+      ["Configuration", "8x4 (12 roues)"],
+      ["Carrosseries", "Benne, plateau"],
+    ],
+  },
+  "howo-t7h-4x2": {
+    desc: "HOWO T7H 4x2 : tracteur routier haut de gamme pour le transport longue distance, avec cabine spacieuse et technologie MAN.",
+    specs: [
+      ["Gamme", "HOWO-T7H (moteur et essieux technologie MAN)"],
+      ["Configuration", "4x2"],
+      ["Usage", "Tracteur routier longue distance"],
+    ],
+  },
+  "howo-t7h-6x4": {
+    desc: "HOWO T7H 6x4 : tracteur ou porteur lourd haut de gamme, pour la longue distance et les applications exigeantes.",
+    specs: [
+      ["Gamme", "HOWO-T7H (moteur et essieux technologie MAN)"],
+      ["Configuration", "6x4 (10 roues)"],
+      ["Carrosseries", "Tracteur routier, benne, malaxeur"],
+      ["Poids total roulant", "Environ 40 tonnes en tracteur"],
+    ],
+  },
+  "howo-t7s-6x4": {
+    desc: "HOWO T7S 6x4 : nouvelle génération HOWO, stable et fiable, disponible en benne, fourgon et tracteur.",
+    specs: [
+      ["Gamme", "HOWO-T7S"],
+      ["Configuration", "6x4 (10 roues)"],
+      ["Carrosseries", "Benne, fourgon à ailes, tracteur"],
+    ],
+  },
+  "howo-max-6x4": {
+    desc: "HOWO MAX 6x4 : tracteur et porteur haut de gamme très économique, pensé pour le transport longue distance.",
+    specs: [
+      ["Gamme", "HOWO-MAX"],
+      ["Configuration", "6x4 (10 roues)"],
+      ["Moteur", "Diesel ou gaz naturel selon version, jusqu'à environ 560 ch"],
+      ["Usage", "Tracteur routier longue distance"],
+    ],
+  },
+  "howo-max-8x4": {
+    desc: "HOWO MAX 8x4 : porteur lourd de la gamme MAX, pour les plateaux et fourgons de grande capacité.",
+    specs: [
+      ["Gamme", "HOWO-MAX"],
+      ["Configuration", "8x4 (12 roues)"],
+      ["Carrosseries", "Plateau, fourgon"],
+    ],
+  },
+  "carrosserie-tracteur": { desc: "Tête de tracteur pour semi-remorques : transport routier longue distance, conteneurs, citernes ou porte-engins.", specs: [["Modèles HOWO", "TX, NX, T7H, MAX (4x2 et 6x4)"]] },
+  "carrosserie-benne": { desc: "Camion benne (tipper) pour les chantiers, carrières et mines : chargement et déversement de sable, gravier, terre.", specs: [["Modèles HOWO", "TX, NX, T7H, T7S (6x4 et 8x4)"]] },
+  "carrosserie-plateau": { desc: "Camion plateau à ridelles pour le transport de marchandises générales, matériaux et sacs.", specs: [["Modèles HOWO", "T3S, T3M, TX, NX, MAX"]] },
+  "carrosserie-porte-conteneurs": { desc: "Ensemble tracteur et semi-remorque plateau équipée de verrous pour le transport de conteneurs 20 et 40 pieds.", specs: [["Tracteurs HOWO", "TX, NX, T7H, MAX"]] },
+  "carrosserie-citerne": { desc: "Camions et semi-remorques citernes pour le transport d'eau, de carburant ou d'autres liquides.", specs: [["Usages", "Eau, carburant, bitume, produits liquides"]] },
+  "carrosserie-malaxeur": { desc: "Camion malaxeur (toupie) pour le transport du béton prêt à l'emploi.", specs: [["Modèles HOWO", "T7H, TX, NX (6x4 et 8x4)"]] },
+  "carrosserie-grue": { desc: "Camion équipé d'une grue auxiliaire pour charger et décharger lui-même les matériaux lourds.", specs: [["Usages", "BTP, matériaux, levage sur site"]] },
+  "carrosserie-frigorifique": { desc: "Camion à caisse isotherme et groupe froid pour les produits frais et surgelés.", specs: [["Usages", "Chaîne du froid, alimentation, pharmacie"]] },
+  "carrosserie-fourgon": { desc: "Camion à caisse fermée (fourgon ou fourgon à ailes) pour protéger les marchandises pendant le transport.", specs: [["Modèles HOWO", "T3S, T3M, TX, T7S"]] },
+  "carrosserie-porte-engins": { desc: "Tracteur avec semi-remorque surbaissée pour transporter engins de chantier et machines lourdes.", specs: [["Usages", "Pelles, bulldozers, machines industrielles"]] },
 };

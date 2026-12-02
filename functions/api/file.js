@@ -12,6 +12,9 @@ const ALLOWED = [
   /^omo-oss-image\d*\.thefastimg\.com$/,
   /^omo-oss-video\d*\.thefastvideo\.com$/,
   /^paultan\.org$/,
+  /^(en\.|www\.)?sinotrukinternational\.com$/,
+  /^sinotruk\.international$/,
+  /^sinotrukphilippines\.com$/,
 ];
 
 function refererFor(url) {

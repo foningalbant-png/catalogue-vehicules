@@ -27,7 +27,7 @@ const norm = (s) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").rep
 
 function matches(v, term) {
   if (!term) return true;
-  const hay = norm(v.name + " " + v.brand + " " + (v.aliases || []).join(" "));
+  const hay = norm(v.name.replace(/×/g, "x") + " " + v.brand + " " + (v.group || "") + " " + (v.aliases || []).join(" "));
   return norm(term).split(" ").filter(Boolean).every((w) => hay.includes(w));
 }
 
@@ -81,6 +81,7 @@ function card(v) {
   return `<a class="card" href="#/${v.id}">
     <div class="ph">${cover ? img(cover.preview || cover.url, v.name) : ""}</div>
     <div class="t">${esc(v.name)} ${v.priority ? '<span class="tag">Prioritaire</span>' : ""}</div>
+    ${v.group ? `<div class="m">${esc(v.group)}</div>` : ""}
     <div class="m">${v.images.length} photos${nbV ? " · " + nbV + " vidéo" + (nbV > 1 ? "s" : "") : ""}${v.links3d.length ? " · 3D / 360°" : ""}</div>
   </a>`;
 }
@@ -113,6 +114,8 @@ function renderVehicle(v) {
         <a class="btn small light" href="https://www.youtube.com/watch?v=${esc(y.id)}" target="_blank" rel="noopener">Ouvrir sur YouTube</a></span></div>
     </div>`).join("");
 
+  const docs = v.docs.map((d, i) => `<a class="btn light" href="${proxy(d.url, `${slug(v.name)}_brochure_${i + 1}.pdf`)}" download>${esc(d.title)}</a>`).join("");
+
   const specs = v.specs.length
     ? `<dl class="specs">` + v.specs.map(([k, val]) => `<div><dt>${esc(k)}</dt><dd>${esc(val)}</dd></div>`).join("") + `</dl>`
     : "";
@@ -120,15 +123,17 @@ function renderVehicle(v) {
   app.innerHTML = `
     <a class="back" href="#/">&#8592; Tous les véhicules</a>
     <h1>${esc(v.name)}</h1>
-    <p class="lead">${esc(v.brand)} · ${v.images.length} photos · ${v.videos.length} vidéo(s) officielle(s) · ${v.youtube.length} vidéo(s) YouTube</p>
+    <p class="lead">${esc(v.brand)} · ${v.images.length} photos · ${v.videos.length} vidéo(s) officielle(s) · ${v.youtube.length} vidéo(s) YouTube${v.docs.length ? " · " + v.docs.length + " brochure(s)" : ""}</p>
     ${v.desc ? `<p class="desc">${esc(v.desc)}</p>` : ""}
     ${specs}
+    ${v.note ? `<div class="note">${esc(v.note)}</div>` : ""}
     <div class="actions">
       <button class="btn" id="zip">Tout télécharger (ZIP)</button>
       ${v.videos.length ? `<button class="btn light" id="zipPhotos">Photos seulement (ZIP)</button>` : ""}
       <span class="progress" id="prog"></span>
     </div>
     ${vids || l3d ? `<h2>Vidéos 3D et présentations officielles</h2>${l3d ? `<div class="actions">${l3d}</div>` : ""}${vids ? `<div class="videos">${vids}</div>` : ""}` : ""}
+    ${docs ? `<h2>Brochures et fiches techniques</h2><div class="actions">${docs}</div>` : ""}
     ${sections}
     ${yts ? `<h2>Vidéos YouTube</h2><div class="videos">${yts}</div>` : ""}`;
 
@@ -155,6 +160,7 @@ async function makeZip(v, withVideos) {
   const items = [
     ...v.images.map((it, i) => ({ url: it.url, name: `Photos/${fileName(v, it, i)}` })),
     ...(withVideos ? v.videos.map((vid, i) => ({ url: vid.url, name: `Videos/${slug(v.name)}_video_${i + 1}.mp4` })) : []),
+    ...v.docs.map((d, i) => ({ url: d.url, name: `Brochures/${slug(v.name)}_brochure_${i + 1}.pdf` })),
   ];
 
   let done = 0, failed = 0;

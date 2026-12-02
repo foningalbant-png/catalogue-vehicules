@@ -180,8 +180,10 @@ export const SINOTRUK = [
   },
   {
     id: "howo-max-8x4", brand: BRAND, group: "Camions lourds HOWO", name: "HOWO MAX 8×4",
-    note: "Pas de photo spécifique à la version 8×4 publiée par Sinotruk : la fiche présente les photos officielles de la gamme HOWO-MAX et la vidéo du porteur MAX.",
-    images: MAX,
+    images: [
+      ...[2, 4, 7, 6, 9, 8, 10, 5, 1, 3].map((n) => ({ url: `https://catalogue-vehicules.pages.dev/img/frames/max-8x4-${n}.jpg`, category: "MAX 8×4 porteur (film officiel)" })),
+      ...MAX,
+    ],
     videos: [V.maxCargo, V.max, V.maxRange],
   },
 ];

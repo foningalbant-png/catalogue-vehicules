@@ -18,6 +18,7 @@ const ALLOWED = [
   /^(www\.)?cnhtcgroup\.com$/,
   /^sinotruk-jinan\.com$/,
   /^(www\.)?chinatrucks\.org$/,
+  /^catalogue-vehicules\.pages\.dev$/,
 ];
 
 function refererFor(url) {

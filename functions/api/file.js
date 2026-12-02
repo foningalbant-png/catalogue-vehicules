@@ -15,6 +15,9 @@ const ALLOWED = [
   /^(en\.|www\.)?sinotrukinternational\.com$/,
   /^sinotruk\.international$/,
   /^sinotrukphilippines\.com$/,
+  /^(www\.)?cnhtcgroup\.com$/,
+  /^sinotruk-jinan\.com$/,
+  /^(www\.)?chinatrucks\.org$/,
 ];
 
 function refererFor(url) {

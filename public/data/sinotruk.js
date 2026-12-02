@@ -150,8 +150,11 @@ export const SINOTRUK = [
   },
   {
     id: "howo-t7h-4x2", brand: BRAND, group: "Camions lourds HOWO", name: "HOWO T7H 4×2",
-    note: "Pas de photo spécifique à la version 4×2 publiée par Sinotruk : la fiche présente les photos officielles de la gamme HOWO-T7H (tracteur routier).",
-    images: T7H,
+    note: "Une seule photo de la version 4×2 existe ; les autres photos montrent la gamme HOWO-T7H (même cabine, même motorisation).",
+    images: [
+      { url: "https://www.chinatrucks.org/uploadfile/2017/0608/20170608050225399.jpg", category: "Tracteur T7H 4×2" },
+      ...T7H,
+    ],
     videos: [V.t7hTipper, V.howoLong],
   },
   {
@@ -255,6 +258,20 @@ export const CARROSSERIES = [
   {
     id: "carrosserie-porte-engins", brand: BODY, name: "Camion porte-engins / porte-char",
     images: list(INTL, `3-Low-Bed-Semi-Trailer.jpg 3-Low-Bed-Semi-Trailer-.jpg 3-Low-Bed-Semi-Trailer-1.jpg 3-Low-Bed-Semi-Trailer-2.jpg 3-Low-Bed-Semi-Trailer-3.jpg 3-Low-Bed-Semi-Trailer-4.jpg 3-Low-Bed-Semi-Trailer-5.jpg 3-Low-Bed-Semi-Trailer-6.jpg 3-Low-Bed-Semi-Trailer-7.jpg`, "Semi-remorque porte-engins (surbaissée)"),
+    videos: [],
+  },
+  {
+    id: "carrosserie-depannage", brand: BODY, name: "Camion de dépannage",
+    images: [
+      { url: "https://www.cnhtcgroup.com/wp-content/uploads/2024/11/HOWO-6X4-Tow-Truck.webp", category: "Dépanneuse HOWO 6×4" },
+    ],
+    videos: [],
+  },
+  {
+    id: "carrosserie-bois", brand: BODY, name: "Camion de transport de bois (grumier)",
+    images: [
+      { url: "https://sinotruk-jinan.com/assets/img/veh-howo-6x4-logging-truck-bolsters.webp", category: "Grumier HOWO 6×4" },
+    ],
     videos: [],
   },
 ];

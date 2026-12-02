@@ -48,7 +48,7 @@ export async function onRequest({ request }) {
   const headers = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
     Referer: refererFor(url),
-    Accept: "image/avif,image/webp,image/*,video/*,*/*;q=0.8",
+    Accept: "image/jpeg,image/png,image/*;q=0.8,video/*,*/*;q=0.5",
   };
   // Lecture vidéo : on transmet la plage demandée pour permettre l'avance rapide
   const range = request.headers.get("Range");

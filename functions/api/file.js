@@ -19,6 +19,7 @@ const ALLOWED = [
   /^sinotruk-jinan\.com$/,
   /^(www\.)?chinatrucks\.org$/,
   /^catalogue-vehicules\.pages\.dev$/,
+  /^image\d*\.made-in-china\.com$/,
 ];
 
 function refererFor(url) {

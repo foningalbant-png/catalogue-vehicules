@@ -98,8 +98,11 @@ export const SINOTRUK = [
   },
   {
     id: "howo-tx-6x2", brand: BRAND, group: "Camions moyens HOWO", name: "HOWO TX 6×2",
-    note: "Pas de photo spécifique à la version 6×2 publiée par Sinotruk : la fiche présente les photos officielles de la gamme HOWO-TX (même cabine et même design).",
-    images: TX,
+    note: "Les premières photos montrent le HOWO TX 6×2 (version frigorifique) ; les suivantes présentent la gamme HOWO-TX (même cabine et même design).",
+    images: [
+      ..."HQkBKAmzwdgs haqesGJokApZ VtkBSHwyQArj".split(" ").map((id) => ({ url: `https://image.made-in-china.com/2f0j00${id}/HOWO-Tx-6X2-Refrigerated-Truck-for-Food-Beverage-Transport.jpg`, category: "TX 6×2" })),
+      ...TX,
+    ],
     videos: [V.txTractor, V.txTipper],
   },
   {

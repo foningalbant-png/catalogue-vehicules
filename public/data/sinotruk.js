@@ -2,7 +2,7 @@
 // Sinotruk Philippines (filiale officielle) et sinotruk.international (catalogue export)
 const OFF = "https://en.sinotrukinternational.com/";
 const E = OFF + "en-sinotrukinternational/imageDir/";
-const I = OFF + "sinotrukinternational/imageDir/";
+const I = "https://www.sinotrukinternational.com/sinotrukinternational/imageDir/";
 const INTL = "https://sinotruk.international/image-library/";
 const PH = "https://sinotrukphilippines.com/wp-content/uploads/2026/01/";
 const DOC = "https://www.sinotrukinternational.com/sinotrukinternational/attachDir/";

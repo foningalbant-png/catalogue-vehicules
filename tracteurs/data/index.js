@@ -11,8 +11,8 @@ const LOT_A = MIC("Sinotruk-HOWO-A7-4X2-6X4-Used-Tractor-Truck-Head", "EaPBbJYzJ
 const LOT_B = MIC("Used-HOWO-371HP-420-HP-440-HP-T7h-A7-Renew-Heavy-Duty-Tractor-Head", "PLWcZwHklsqI WInoGTCcZSbL WDnkfpvKfjoH iHOkGheWEKqI hHNcROCnyjqI", "Tracteur HOWO 6×4 d'occasion");
 const LOT_C = MIC("Sinotruk-New-Brand-and-Used-Tractor-Truck-Head-HOWO-A7-Hohan-with-Low-Price", "unPhiORIYUgq DyHhlaYtRfuq HNLiWuRZafzq DyHilWRhJUzq OyAqcvwZtIko", "Tracteur HOWO 6×4 d'occasion");
 const LOT_D = CNH(["Howo-6X4-Tractor-Truck-1920.jpg", "Howo-6X4-Tractor-Truck-3.jpg", "Howo-6X4-Tractor-Truck-10.jpg", "Howo-6X4-Tractor-Truck-1920-2.jpg", "Howo-6X4-Tractor-Truck-4.jpg"], "Tracteur HOWO 6×4");
-const T7A = "https://en.sinotrukinternational.com/en-sinotrukinternational/imageDir/2025/03/p/";
-const T7B = "https://www.sinotrukinternational.com/sinotrukinternational/imageDir/2025/03/p/";
+const T7A = "https://en.sinotrukinternational.com/en-sinotrukinternational/imageDir/2025/03/img_pc_site/";
+const T7B = "https://www.sinotrukinternational.com/sinotrukinternational/imageDir/2025/03/img_pc_site/";
 const T7H_PHOTOS = [
   T7A + "2025041711162072141.jpg", T7B + "2025031814555537132.jpg", T7B + "2025031814551611164.jpg",
   T7B + "2025031815110642021.jpg", T7B + "2025031815103261201.jpg", T7A + "2025041715023751993.jpg",

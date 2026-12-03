@@ -20,11 +20,15 @@ const ALLOWED = [
   /^(www\.)?chinatrucks\.org$/,
   /^catalogue-vehicules\.pages\.dev$/,
   /^image\d*\.made-in-china\.com$/,
+  /^img\.auto-che\.com$/,
+  /^rhinotrail\.com$/,
+  /^(www\.)?sinotruks\.biz$/,
 ];
 
 function refererFor(url) {
   if (/thefast(img|video)\.com$|yun300\.cn$/.test(url.hostname)) return "https://www.jmcg-global.com/";
   if (/byd\.com$/.test(url.hostname)) return "https://www.byd.com/";
+  if (/auto-che\.com$/.test(url.hostname)) return "https://auto-che.com/";
   return url.origin + "/";
 }
 

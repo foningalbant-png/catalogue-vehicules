@@ -60,7 +60,7 @@ function renderHome() {
   const term = q.value.trim();
   const list = VEHICLES.filter((v) => matches(v, term) && (brandFilter === "Tous" || (brandFilter === "Prioritaires" ? v.priority : v.brand === brandFilter)));
 
-  const chips = ["Tous", "Prioritaires", ...BRANDS]
+  const chips = ["Tous", ...(VEHICLES.some((x) => x.priority) ? ["Prioritaires"] : []), ...BRANDS]
     .map((b) => `<button class="chip ${b === brandFilter ? "on" : ""}" data-b="${esc(b)}">${esc(b)}</button>`).join("");
 
   let body = "";
@@ -123,7 +123,7 @@ function renderVehicle(v) {
   app.innerHTML = `
     <a class="back" href="#/">&#8592; Tous les véhicules</a>
     <h1>${esc(v.name)}</h1>
-    <p class="lead">${esc(v.brand)} · ${v.images.length} photos · ${v.videos.length} vidéo(s) officielle(s) · ${v.youtube.length} vidéo(s) YouTube${v.docs.length ? " · " + v.docs.length + " brochure(s)" : ""}</p>
+    <p class="lead">${esc(v.brand)} · ${v.images.length} photos${v.videos.length ? " · " + v.videos.length + " vidéo(s)" : ""}${v.youtube.length ? " · " + v.youtube.length + " vidéo(s) YouTube" : ""}${v.docs.length ? " · " + v.docs.length + " brochure(s)" : ""}</p>
     ${v.desc ? `<p class="desc">${esc(v.desc)}</p>` : ""}
     ${specs}
     ${v.note ? `<div class="note">${esc(v.note)}</div>` : ""}

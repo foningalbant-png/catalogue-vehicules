@@ -142,11 +142,12 @@ const M = [
   }),
 ];
 
-const RH = "https://rhinotrail.com/wp-content/uploads/2025/05/sinotruk-how-371-";
 const CN = "https://www.cnhtcgroup.com/wp-content/uploads/2024/09/Howo-6X4-Tractor-Truck-";
+const SB = { url: "https://www.sinotruks.biz/uploads/allimg/190318/2-1Z31Q914470-L.jpg", category: "Tracteur HOWO 6×4" };
 const CLASSIQUE = [
-  ...[1, 2, 3, 4].map((n) => ({ url: `${RH}${n}.jpg`, category: "HOWO 371 6×4" })),
-  ...["1920", "3", "4", "10", "1920-2"].map((n) => ({ url: `${CN}${n}.jpg`, category: "HOWO 6×4 cabine HW76" })),
+  ...["1920", "3", "10", "1920-2"].map((n) => ({ url: `${CN}${n}.jpg`, category: "Tracteur HOWO 6×4" })),
+  SB,
+  { url: `${CN}4.jpg`, category: "Tracteur HOWO 6×4" },
 ];
 
 const AUTRES_LIST = [
@@ -181,9 +182,9 @@ const AUTRES_LIST = [
     name: "HOWO ZZ4257N3241W",
     group: "6×4 · 336 ch · Euro II",
     aliases: ["ZZ4257N3241W", "N3241W", "336", "6x4"],
-    images: [{ url: "https://www.sinotruks.biz/uploads/allimg/190318/2-1Z31Q914470-L.jpg", category: "HOWO 6×4 cabine HW76" }, ...CLASSIQUE.slice(4)],
+    images: [SB, ...CLASSIQUE.filter((i) => i !== SB)],
     videos: [],
-    note: NOTE + " Ce tracteur a la même carrosserie que le HOWO 371 : les photos montrent ce modèle de cabine.",
+    note: NOTE + " Ce tracteur a la même carrosserie que le HOWO 371 : les photos montrent cette famille de tracteurs.",
     desc: "Tracteur HOWO 6×4 Euro II de la même famille que le HOWO 371, avec un moteur WD615.69 de 336 ch. Une version économique et robuste pour les charges moyennes.",
     specs: [
       ["Code constructeur", "ZZ4257N3241W"],
